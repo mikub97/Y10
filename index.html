@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Maths check-up for the Cambridge Checkpoint (Stage 9) and the Y10 entry test: 28 questions across 14 topics, with a topic-by-topic summary.">
+<meta name="color-scheme" content="light dark">
+<title>Maths Trail</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231f6f9f'/%3E%3Cpath d='M8 17l5 5 11-12' stroke='white' stroke-width='3.5' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap');
+
+*{box-sizing:border-box;}
+html,body{min-height:100%;}
+html{color-scheme:light dark;}
+:root{
+  --bg:#eef3f6; --surface:#ffffff; --surface-2:#eaf0f4; --surface-3:#dde6ec;
+  --text:#18242d; --text-muted:#5a6b77;
+  --acc:#1f6f9f; --acc-soft:#dcebf5; --acc-line:#b9d6ea;
+  --warm:#d0702a; --warm-soft:#f8e4d1;
+  --good:#2b8a57; --good-soft:#dff2e7;
+  --bad:#c0442f; --bad-soft:#fbe5e0;
+  --border:#d5dfe6; --shadow:0 3px 14px rgba(20,40,60,.08);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0e171d; --surface:#152129; --surface-2:#1a2832; --surface-3:#21323d;
+    --text:#e8f0f5; --text-muted:#91a6b4;
+    --acc:#6fb7e6; --acc-soft:#16303f; --acc-line:#264a60;
+    --warm:#f0a35a; --warm-soft:#33241a;
+    --good:#5fcf9e; --good-soft:#15281f;
+    --bad:#f2796a; --bad-soft:#331e1a;
+    --border:#2a3b47; --shadow:0 3px 18px rgba(0,0,0,.35);
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0e171d; --surface:#152129; --surface-2:#1a2832; --surface-3:#21323d;
+  --text:#e8f0f5; --text-muted:#91a6b4;
+  --acc:#6fb7e6; --acc-soft:#16303f; --acc-line:#264a60;
+  --warm:#f0a35a; --warm-soft:#33241a;
+  --good:#5fcf9e; --good-soft:#15281f;
+  --bad:#f2796a; --bad-soft:#331e1a;
+  --border:#2a3b47; --shadow:0 3px 18px rgba(0,0,0,.35);
+}
+body{margin:0; background:var(--bg); color:var(--text); font-family:'Inter',system-ui,sans-serif;
+  padding:22px 16px 40px; padding-top:calc(22px + env(safe-area-inset-top,0px));}
+h1,h2,h3,.disp{font-family:'Baloo 2',system-ui,sans-serif;}
+button,input{font-family:inherit;}
+[hidden]{display:none!important;}
+.wrap{max-width:920px; margin:0 auto;}
+
+.frac{display:inline-flex; flex-direction:column; justify-content:center; align-items:stretch; vertical-align:middle;
+  text-align:center; font-size:.82em; line-height:1.15; margin:0 .07em; position:relative; top:-.05em;}
+.frac .num{padding:0 .2em .05em; border-bottom:1.5px solid currentColor;}
+.frac .den{padding:.05em .2em 0;}
+
+.card{background:var(--surface); border:1px solid var(--border); border-radius:20px; box-shadow:var(--shadow); padding:24px;}
+.eyebrow{display:inline-block; font-size:.76rem; font-weight:700; letter-spacing:.09em; text-transform:uppercase;
+  color:var(--acc); background:var(--acc-soft); padding:5px 12px; border-radius:999px; margin-bottom:12px;}
+.muted{color:var(--text-muted);}
+.lead{color:var(--text-muted); font-size:1rem; line-height:1.55; max-width:62ch; margin:0 0 4px;}
+.page-title{font-size:1.9rem; line-height:1.15; margin:4px 0 8px; text-wrap:balance;}
+
+.big-btn{font-family:'Baloo 2',system-ui,sans-serif; font-weight:700; font-size:1.1rem; background:var(--acc); color:#fff;
+  border:none; border-radius:14px; padding:12px 28px; cursor:pointer; box-shadow:0 4px 0 rgba(0,0,0,.15); transition:transform .08s ease;}
+:root[data-theme="dark"] .big-btn{color:#0e171d;}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]) .big-btn{color:#0e171d;} }
+.big-btn:hover{transform:translateY(-1px);}
+.big-btn:active{transform:translateY(2px); box-shadow:0 2px 0 rgba(0,0,0,.15);}
+.btn{background:var(--surface-2); border:2px solid var(--border); border-radius:12px; padding:8px 14px; font-weight:600;
+  font-size:.9rem; cursor:pointer; color:var(--text);}
+.btn:hover{border-color:var(--acc);}
+.btn.on-good{border-color:var(--good); background:var(--good-soft);}
+.btn.on-bad{border-color:var(--warm); background:var(--warm-soft);}
+button:focus-visible, input:focus-visible, a:focus-visible{outline:3px solid var(--acc); outline-offset:2px;}
+.nav-row{display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:16px; flex-wrap:wrap;}
+
+/* home */
+.hero{text-align:left;}
+.hero h1{font-size:2.1rem; margin:0 0 6px; line-height:1.1;}
+.actions{display:grid; grid-template-columns:repeat(3,1fr); gap:14px; margin-top:20px;}
+.action{text-align:left; cursor:pointer; background:var(--surface-2); border:2px solid var(--border); border-radius:16px;
+  padding:16px 18px; color:var(--text); transition:transform .08s ease, border-color .12s ease;}
+.action:hover{transform:translateY(-2px); border-color:var(--acc);}
+.action .ic{font-size:1.6rem; display:block; margin-bottom:6px;}
+.action .t{font-family:'Baloo 2'; font-weight:700; font-size:1.12rem; display:block;}
+.action .d{color:var(--text-muted); font-size:.88rem; line-height:1.45; display:block; margin-top:2px;}
+.sec-head{display:flex; align-items:baseline; justify-content:space-between; gap:10px; margin:28px 2px 12px; flex-wrap:wrap;}
+.sec-head h2{margin:0; font-size:1.4rem;}
+.topic-grid{display:grid; grid-template-columns:repeat(auto-fill, minmax(200px, 1fr)); gap:12px;}
+.topic-card{text-align:left; cursor:pointer; background:var(--surface); border:2px solid var(--border); border-radius:16px;
+  padding:14px 16px 14px; color:var(--text); box-shadow:var(--shadow); display:flex; flex-direction:column; gap:6px;
+  transition:transform .08s ease, border-color .12s ease; min-height:118px;}
+.topic-card:hover{transform:translateY(-2px); border-color:var(--acc);}
+.topic-card .row{display:flex; align-items:center; justify-content:space-between; gap:6px;}
+.topic-card .ic{font-size:1.4rem;}
+.topic-card .num{font-size:.74rem; font-weight:700; color:var(--text-muted); letter-spacing:.05em;}
+.topic-card .t{font-family:'Baloo 2'; font-weight:700; font-size:1.05rem; line-height:1.2;}
+.badge{font-size:.72rem; font-weight:700; padding:3px 8px; border-radius:999px; white-space:nowrap;}
+.badge.good{background:var(--good-soft); color:var(--good);}
+.badge.warm{background:var(--warm-soft); color:var(--warm);}
+.bar{height:7px; background:var(--surface-3); border-radius:99px; overflow:hidden; margin-top:auto;}
+.bar span{display:block; height:100%; width:0; background:var(--good); border-radius:99px; transition:width .4s ease;}
+.tiny{font-size:.76rem; color:var(--text-muted);}
+.foot{margin-top:30px; text-align:center; font-size:.8rem; color:var(--text-muted); line-height:1.6;}
+.linklike{background:none; border:none; color:var(--text-muted); text-decoration:underline; cursor:pointer; font-size:.8rem; padding:0;}
+
+/* topic page */
+.chips{display:flex; flex-wrap:wrap; gap:8px; margin:14px 0 18px;}
+.chip{background:var(--surface); border:1px solid var(--border); border-radius:999px; padding:7px 14px; font-size:.85rem;
+  cursor:pointer; color:var(--text); font-weight:600;}
+.chip:hover{border-color:var(--acc); background:var(--acc-soft);}
+.block-title{font-size:1.3rem; margin:26px 0 10px; scroll-margin-top:14px;}
+.points{margin:0; padding:0; list-style:none; display:grid; gap:8px;}
+.points li{display:flex; gap:10px; align-items:flex-start; line-height:1.5; font-size:.98rem;}
+.points li::before{content:""; flex:0 0 8px; height:8px; margin-top:.55em; border-radius:50%; background:var(--acc);}
+.problem{background:var(--surface); border:1px solid var(--border); border-radius:18px; padding:20px 22px; box-shadow:var(--shadow);
+  margin-bottom:14px; scroll-margin-top:14px;}
+.pill{display:inline-block; font-size:.72rem; font-weight:700; letter-spacing:.05em; text-transform:uppercase; background:var(--surface-3);
+  color:var(--text-muted); padding:4px 10px; border-radius:999px; margin-bottom:10px;}
+.ptext{font-size:1.06rem; line-height:1.6; margin:0 0 14px; white-space:pre-line;}
+.controls{display:flex; align-items:center; gap:10px; flex-wrap:wrap;}
+.dots{display:flex; gap:5px;}
+.dots i{width:8px; height:8px; border-radius:50%; background:var(--border); display:block;}
+.dots i.on{background:var(--acc);}
+.steps{margin-top:12px; display:flex; flex-direction:column; gap:8px;}
+.step{background:var(--surface-2); border-radius:10px; padding:10px 14px; font-size:.97rem; line-height:1.5;}
+.step b{font-family:'Baloo 2'; font-weight:700; font-size:.84rem; color:var(--acc); display:block; margin-bottom:1px;}
+.step.ans{background:var(--good-soft);} .step.ans b{color:var(--good);}
+.step.tip{background:var(--warm-soft);} .step.tip b{color:var(--warm);}
+.answer{margin-top:12px; background:var(--good-soft); border-radius:10px; padding:10px 14px; line-height:1.5; white-space:pre-line;}
+.selfmark{display:flex; gap:8px; flex-wrap:wrap; margin-top:10px; align-items:center;}
+.progress-line{display:flex; align-items:center; gap:12px; margin:6px 0 0; flex-wrap:wrap;}
+.progress-line .bar{flex:1 1 200px; margin:0;}
+.pager{display:flex; justify-content:space-between; gap:10px; margin-top:24px; flex-wrap:wrap;}
+
+/* quiz / drill */
+.qcard{background:var(--surface); border:1px solid var(--border); border-radius:20px; padding:24px; box-shadow:var(--shadow);}
+.qhead{display:flex; justify-content:space-between; align-items:center; gap:10px; margin-bottom:12px; flex-wrap:wrap;}
+.counter{color:var(--text-muted); font-size:.9rem; font-variant-numeric:tabular-nums;}
+.trail{position:relative; height:46px; background:var(--surface-2); border-radius:12px; overflow:hidden; margin-bottom:16px;}
+.trail::after{content:""; position:absolute; right:8px; top:50%; transform:translateY(-50%); font-size:1.2rem;}
+.trail .fill{position:absolute; inset:0 auto 0 0; width:0; background:linear-gradient(90deg, transparent, var(--acc-soft)); transition:width .5s cubic-bezier(.2,.8,.3,1);}
+.trail .walker{position:absolute; top:50%; left:0; transform:translate(-50%,-50%); font-size:1.4rem; transition:left .5s cubic-bezier(.2,.8,.3,1);}
+.qtext{font-size:1.28rem; line-height:1.5; margin:0 0 18px; text-wrap:balance;}
+.choices{display:grid; grid-template-columns:1fr 1fr; gap:12px;}
+.choice{text-align:left; padding:14px 16px; border-radius:14px; border:2px solid var(--border); background:var(--surface-2);
+  color:var(--text); font-size:1.04rem; cursor:pointer; transition:border-color .12s ease, transform .08s ease;}
+.choice:hover:not(:disabled){border-color:var(--acc); transform:translateY(-1px);}
+.choice:disabled{cursor:default;}
+.choice.correct{background:var(--good-soft); border-color:var(--good);}
+.choice.wrong{background:var(--bad-soft); border-color:var(--bad);}
+.feedback{margin-top:16px; padding:12px 16px; border-radius:14px; display:flex; gap:10px; align-items:flex-start; line-height:1.5;}
+.feedback.good{background:var(--good-soft);} .feedback.bad{background:var(--bad-soft);}
+.feedback .e{font-size:1.3rem; line-height:1;}
+.feedback p{margin:0;}
+.next-row{display:flex; justify-content:flex-end; margin-top:14px;}
+.answer-row{display:flex; gap:10px; flex-wrap:wrap;}
+.answer-row input{flex:1 1 180px; padding:12px 14px; border-radius:12px; border:2px solid var(--border); background:var(--surface-2);
+  color:var(--text); font-size:1.15rem; font-variant-numeric:tabular-nums;}
+.answer-row input:focus{outline:none; border-color:var(--acc);}
+.drill-grid{display:grid; grid-template-columns:repeat(2,1fr); gap:14px;}
+.result-big{font-family:'Baloo 2'; font-size:2.6rem; font-weight:800; color:var(--acc); font-variant-numeric:tabular-nums; line-height:1.1;}
+.res-list{list-style:none; margin:16px 0 0; padding:0; display:grid; grid-template-columns:1fr 1fr; gap:8px;}
+.res-list li{display:flex; gap:10px; align-items:center; padding:9px 12px; border-radius:10px; background:var(--surface-2); font-size:.93rem;}
+.res-list li.ok{background:var(--good-soft);} .res-list li.miss{background:var(--warm-soft); cursor:pointer;}
+.res-list li.miss:hover{outline:2px solid var(--warm);}
+
+/* tips */
+.two{display:grid; grid-template-columns:1fr 1fr; gap:14px;}
+.fact{display:flex; flex-wrap:wrap; gap:8px; margin:10px 0 12px;}
+.fact span{background:var(--surface-2); border-radius:999px; padding:5px 11px; font-size:.84rem; font-weight:600;}
+.tips{margin:0; padding:0; list-style:none; display:grid; gap:10px;}
+.tips li{background:var(--surface); border:1px solid var(--border); border-radius:14px; padding:12px 16px; line-height:1.5;}
+.tips li b{font-family:'Baloo 2'; font-size:1rem;}
+
+@media (max-width:640px){
+  .actions, .two, .drill-grid, .choices, .res-list{grid-template-columns:1fr;}
+  .hero h1{font-size:1.7rem;} .page-title{font-size:1.55rem;}
+  .card, .qcard{padding:18px;} .problem{padding:16px;}
+}
+@media (prefers-reduced-motion: reduce){ *{transition:none!important;} }
+</style>
+<style>
+.stack{display:grid; gap:14px;}
+.intro-list{margin:14px 0 18px; padding:0; list-style:none; display:grid; gap:8px;}
+.intro-list li{display:flex; gap:10px; line-height:1.5;}
+.intro-list li span:first-child{flex:0 0 1.6em; text-align:center;}
+.row-btns{display:flex; gap:10px; flex-wrap:wrap; align-items:center;}
+.skip{background:none; border:2px dashed var(--border); color:var(--text-muted); border-radius:14px; padding:10px 16px; cursor:pointer; font-weight:600; margin-top:12px;}
+.skip:hover:not(:disabled){border-color:var(--warm); color:var(--text);}
+.skip:disabled{opacity:.5; cursor:default;}
+.part-tag{font-size:.74rem; font-weight:700; letter-spacing:.06em; text-transform:uppercase; color:var(--warm);}
+.ttable{width:100%; border-collapse:collapse; margin-top:12px; font-size:.95rem;}
+.ttable th{font-size:.74rem; text-transform:uppercase; letter-spacing:.05em; color:var(--text-muted); text-align:left; padding:6px 8px; border-bottom:1px solid var(--border);}
+.ttable td{padding:9px 8px; border-bottom:1px solid var(--border); vertical-align:middle;}
+.ttable td.c{text-align:center; width:56px; font-size:1.05rem;}
+.status{font-size:.75rem; font-weight:700; padding:3px 9px; border-radius:999px; white-space:nowrap;}
+.status.s{background:var(--good-soft); color:var(--good);}
+.status.p{background:var(--acc-soft); color:var(--acc);}
+.status.r{background:var(--warm-soft); color:var(--warm);}
+.mini{display:flex; gap:10px; flex-wrap:wrap; margin-top:8px;}
+.mini div{background:var(--surface-2); border-radius:12px; padding:8px 14px; font-size:.88rem;}
+.mini b{font-family:'Baloo 2'; font-size:1.15rem;}
+.teacher{margin-top:16px; background:var(--surface-2); border-radius:14px; padding:14px 16px; font-size:.9rem; line-height:1.55;}
+.teacher ol{margin:8px 0 0; padding-left:20px; display:grid; gap:6px;}
+.teacher .why{color:var(--warm); font-weight:600;}
+.toggle{background:none; border:1px dashed var(--border); color:var(--text-muted); border-radius:12px; padding:8px 14px; font-size:.86rem; cursor:pointer; margin-top:16px;}
+.riddle{background:var(--surface); border:1px solid var(--border); border-radius:16px; padding:18px 20px;}
+.riddle h3{margin:0 0 6px; font-size:1.15rem;}
+.riddle p{margin:0 0 12px; line-height:1.55;}
+.reveal{margin-top:10px; background:var(--warm-soft); border-radius:12px; padding:12px 14px; line-height:1.55;}
+.mk{font-weight:800; font-size:1.05rem;} .mk.ok{color:var(--good);} .mk.no{color:var(--bad);} .mk.q{color:var(--text-muted);}
+.chain{font-family:'Baloo 2'; font-size:1.2rem; letter-spacing:.02em; margin:4px 0 10px;}
+</style>
+</head>
+<body>
+<div class="wrap" id="app"></div>
+<script>
+(function(){
+"use strict";
+var D = {"questions": [{"part": 1, "topic": "01", "q": "Find the HCF of 84 and 60.", "choices": ["12", "6", "420", "4"], "why": ["", "found a common factor, but not the highest", "gave the LCM instead of the HCF", "stopped at 2² — missed the shared 3"], "note": "84 = 2² × 3 × 7 and 60 = 2² × 3 × 5. Shared: 2² × 3 = 12."}, {"part": 1, "topic": "02", "q": "Work out 4/5 ÷ 2/3. Give your answer in its simplest form.", "choices": ["6/5", "8/15", "5/6", "12/10"], "why": ["", "multiplied instead of dividing", "flipped the wrong fraction", "right value but not simplified"], "note": "Dividing = multiplying by the flipped second fraction: 4/5 × 3/2 = 12/10 = 6/5."}, {"part": 1, "topic": "03", "q": "Round 0.007 381 to 2 significant figures.", "choices": ["0.0074", "0.0073", "0.007", "0.01"], "why": ["", "truncated instead of rounding", "rounded to 1 s.f. / 3 d.p.", "counted the zeros as significant"], "note": "The first significant figure is 7: 0.0073|81. The next digit is 8, so round up → 0.0074."}, {"part": 1, "topic": "04", "q": "Share £350 in the ratio 2 : 3 : 5. How much is the smallest share?", "choices": ["£70", "£35", "£175", "£105"], "why": ["", "gave one part, not 2 parts", "did 350 ÷ 2", "took 3 parts"], "note": "2 + 3 + 5 = 10 parts, one part = £35, smallest share = 2 × £35 = £70."}, {"part": 1, "topic": "05", "q": "Expand and simplify 5(y + 2) − (3 − 4y).", "choices": ["9y + 7", "y + 7", "9y + 13", "9y − 7"], "why": ["", "did not change the sign of −4y after the minus", "changed −3 to +3 as well", "sign error on the numbers"], "note": "5y + 10 − 3 + 4y = 9y + 7. The minus in front of the bracket changes EVERY sign inside."}, {"part": 1, "topic": "06", "q": "Solve 2(5 − x) = 3x − 10.", "choices": ["x = 4", "x = 5", "x = 20", "x = −4"], "why": ["", "expanded 2(5 − x) as 10 − x", "moved −2x across without changing its sign", "sign error with the numbers"], "note": "10 − 2x = 3x − 10 → 20 = 5x → x = 4."}, {"part": 1, "topic": "07", "q": "What is the nth term of 2, 9, 16, 23, …?", "choices": ["7n − 5", "7n + 2", "n + 7", "2n + 7"], "why": ["", "used the first term instead of the “zero term”", "swapped the difference and the step", "first term × n + difference"], "note": "Difference 7 → 7n. 7n gives 7, 14, 21… — we need 5 less: 7n − 5."}, {"part": 1, "topic": "08", "q": "M(1, 4) is the midpoint of PQ. P is (−3, 7). Find Q.", "choices": ["(5, 1)", "(−1, 5.5)", "(4, −3)", "(−7, 10)"], "why": ["", "found the midpoint of P and M instead", "gave the step, not the point", "stepped in the wrong direction"], "note": "P → M: x goes +4, y goes −3. Take the same step again from M: (5, 1)."}, {"part": 1, "topic": "09", "q": "What is the interior angle of a regular octagon?", "choices": ["135°", "45°", "120°", "1080°"], "why": ["", "gave the exterior angle", "used the hexagon angle", "gave the total of all interior angles"], "note": "Exterior = 360 ÷ 8 = 45°, interior = 180 − 45 = 135°."}, {"part": 1, "topic": "10", "q": "Using 5 miles ≈ 8 km, how many km is 60 miles?", "choices": ["96 km", "37.5 km", "100 km", "480 km"], "why": ["", "converted the wrong way (km → miles)", "guessed / rounded", "multiplied by 8 but forgot ÷ 5"], "note": "60 ÷ 5 = 12 groups of 5 miles → 12 × 8 = 96 km."}, {"part": 1, "topic": "11", "q": "A right-angled triangle has hypotenuse 13 cm and one shorter side 5 cm. Find the third side.", "choices": ["12 cm", "8 cm", "13.9 cm", "18 cm"], "why": ["", "subtracted the lengths instead of the squares", "added squares — treated 13 as a shorter side", "added the lengths"], "note": "Finding a shorter side → subtract: 13² − 5² = 169 − 25 = 144, √144 = 12."}, {"part": 1, "topic": "12", "q": "Rotate the point (2, 5) through 90° clockwise about the origin (0, 0).", "choices": ["(5, −2)", "(−5, 2)", "(−2, −5)", "(2, −5)"], "why": ["", "rotated anticlockwise", "rotated 180°", "reflected in the x-axis"], "note": "90° clockwise: (a, b) → (b, −a). Tracing paper helps!"}, {"part": 1, "topic": "13", "q": "A bag has 5 red, 3 green and 2 yellow counters. One is taken at random. What is P(not red)?", "choices": ["1/2", "3/10", "1/5", "7/10"], "why": ["", "gave P(green) only", "gave P(yellow) only", "added red and yellow"], "note": "Not red = 3 + 2 = 5 out of 10 = 1/2."}, {"part": 1, "topic": "14", "q": "Find the mean of 5, 8, 3, 8, 6, 9, 10.", "choices": ["7", "8", "6", "49"], "why": ["", "gave the median / mode", "divided by the wrong number", "forgot to divide"], "note": "Total 49 ÷ 7 numbers = 7."}, {"part": 2, "topic": "01", "q": "Find x:   5³ × 5⁴ ÷ 5⁹ = 5ˣ", "choices": ["x = −2", "x = 2", "x = 3", "x = 16"], "why": ["", "subtracted the wrong way round", "multiplied the powers (3 × 4 = 12) then ÷", "added all powers"], "note": "Multiply → add: 3 + 4 = 7. Divide → subtract: 7 − 9 = −2."}, {"part": 2, "topic": "02", "q": "After a 25% discount a jacket costs £60. What was the original price?", "choices": ["£80", "£75", "£85", "£45"], "why": ["", "added 25% of £60 (reverse % error)", "added £25", "took 25% off again"], "note": "75% of the original = £60 → 1% = £0.80 → 100% = £80."}, {"part": 2, "topic": "03", "q": "Work out (3 × 10⁴) × (4 × 10⁵). Give your answer in standard form.", "choices": ["1.2 × 10¹⁰", "12 × 10⁹", "1.2 × 10⁹", "7 × 10⁹"], "why": ["", "correct value, but not in standard form", "forgot to add 1 to the power", "added the numbers"], "note": "3 × 4 = 12 and 10⁴ × 10⁵ = 10⁹ → 12 × 10⁹ = 1.2 × 10¹⁰."}, {"part": 2, "topic": "04", "q": "A cyclist rides 18 km in 45 minutes. What is her average speed in km/h?", "choices": ["24 km/h", "13.5 km/h", "0.4 km/h", "40 km/h"], "why": ["", "multiplied by 45/60 instead of dividing", "divided by minutes, not hours", "guessed"], "note": "45 min = 0.75 h. Speed = 18 ÷ 0.75 = 24 km/h."}, {"part": 2, "topic": "05", "q": "Expand and simplify (3x − 2)(x + 4).", "choices": ["3x² + 10x − 8", "3x² + 12x − 8", "3x² − 10x − 8", "3x² + 2x + 8"], "why": ["", "missed the −2x term", "sign error on the middle term", "added instead of multiplying"], "note": "3x² + 12x − 2x − 8 = 3x² + 10x − 8."}, {"part": 2, "topic": "06", "q": "Solve (x + 4)/3 − (x − 2)/2 = 1.", "choices": ["x = 8", "x = −4", "x = 13", "x = 0.8"], "why": ["", "did not change the sign of −2 after the minus", "forgot to multiply the right-hand side by 6", "added the second fraction instead of subtracting"], "note": "× 6: 2(x + 4) − 3(x − 2) = 6 → 2x + 8 − 3x + 6 = 6 → −x = −8 → x = 8."}, {"part": 2, "topic": "07", "q": "What is the inverse function of y = 2x + 1?", "choices": ["y = (x − 1)/2", "y = x/2 − 1", "y = 2x − 1", "y = (x + 1)/2"], "why": ["", "undid the steps in the wrong order", "only changed the sign", "wrong inverse of “+ 1”"], "note": "Undo in reverse order: first − 1, then ÷ 2."}, {"part": 2, "topic": "08", "q": "A straight line passes through (0, 3) and (2, 11). What is its equation?", "choices": ["y = 4x + 3", "y = 3x + 4", "y = 8x + 3", "y = 4x + 11"], "why": ["", "swapped gradient and intercept", "gradient = rise only (forgot ÷ run)", "used the wrong point as the intercept"], "note": "Gradient = (11 − 3) ÷ (2 − 0) = 4. It crosses the y-axis at 3."}, {"part": 2, "topic": "09", "q": "A square and a regular pentagon share one edge. What is the angle in the gap between them at the shared vertex?", "choices": ["162°", "108°", "72°", "198°"], "why": ["", "gave the pentagon angle only", "used the exterior angle", "added the two angles instead of subtracting from 360°"], "note": "Pentagon interior = 108°, square = 90°. Round a point = 360° → 360 − 108 − 90 = 162°."}, {"part": 2, "topic": "10", "q": "When it is 12:00 in London it is 20:00 in Beijing. A plane leaves Beijing at 09:30 local time and flies for 11 hours. What is the local time in London when it lands?", "choices": ["12:30", "20:30", "04:30", "13:30"], "why": ["", "forgot the time difference", "added the time difference instead of subtracting", "arithmetic slip"], "note": "09:30 in Beijing = 01:30 in London. 01:30 + 11 h = 12:30."}, {"part": 2, "topic": "11", "q": "A circle has diameter 10 cm. Taking π ≈ 3.14, what is its area?", "choices": ["78.5 cm²", "314 cm²", "31.4 cm²", "15.7 cm²"], "why": ["", "used the diameter instead of the radius", "worked out the circumference", "used π × r"], "note": "r = 5 cm → πr² = 3.14 × 25 = 78.5 cm²."}, {"part": 2, "topic": "12", "q": "Triangle (1, 1), (3, 1), (1, 2) is mapped onto (3, 3), (9, 3), (3, 6). Which single transformation is it?", "choices": ["Enlargement, scale factor 3, centre (0, 0)", "Enlargement, scale factor 3, centre (1, 1)", "Translation by 2 right, 2 up", "Enlargement, scale factor 2, centre (0, 0)"], "why": ["", "scale factor right, centre wrong", "only looked at one vertex", "used the difference, not the ratio"], "note": "Every coordinate is multiplied by 3 → enlargement, scale factor 3, centre (0, 0)."}, {"part": 2, "topic": "13", "q": "A bag has 12 red and 20 blue beads; the rest are yellow. P(yellow) = 1/3. How many yellow beads are there?", "choices": ["16", "11", "32", "48"], "why": ["", "took 1/3 of 32", "gave red + blue", "gave the total"], "note": "Red + blue = 32 = 2/3 of the bag → whole bag = 48 → yellow = 48 − 32 = 16."}, {"part": 2, "topic": "14", "q": "Ola’s mean score in 4 tests is 6.5. What is the least she needs in the 5th test for a mean of at least 7?", "choices": ["9", "7", "35", "26"], "why": ["", "assumed she needs the target mean itself", "gave the total needed", "gave the total she already has"], "note": "She has 4 × 6.5 = 26. She needs 5 × 7 = 35 in total → 35 − 26 = 9."}], "topics": [{"id": "01", "short": "Number"}, {"id": "02", "short": "Fractions, decimals & %"}, {"id": "03", "short": "Rounding & standard form"}, {"id": "04", "short": "Ratio & rates"}, {"id": "05", "short": "Expressions"}, {"id": "06", "short": "Equations"}, {"id": "07", "short": "Sequences & functions"}, {"id": "08", "short": "Graphs"}, {"id": "09", "short": "Angles & polygons"}, {"id": "10", "short": "Measures & time"}, {"id": "11", "short": "Area, volume & Pythagoras"}, {"id": "12", "short": "Transformations"}, {"id": "13", "short": "Probability"}, {"id": "14", "short": "Statistics"}]};
+var Q = D.questions, T = {}; D.topics.forEach(function(t){ T[t.id] = t; });
+var N = Q.length, HALF = Q.filter(function(q){ return q.part === 1; }).length;
+var KEY = "maths-trail-stas-diag-v1";
+var app = document.getElementById("app");
+
+/* state: order of choices per question, answers, timing, phase */
+var S = load() || fresh();
+function fresh(){ return { phase:"start", k:0, ans:[], order:null, start:null, end:null }; }
+function load(){ try{ var r = localStorage.getItem(KEY); return r ? JSON.parse(r) : null; }catch(e){ return null; } }
+function save(){ try{ localStorage.setItem(KEY, JSON.stringify(S)); }catch(e){} }
+
+function esc(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;"); }
+function fx(s){ return esc(s).replace(/(\d+)\/(\d+)/g, function(_, a, b){ return '<span class="frac"><span class="num">'+a+'</span><span class="den">'+b+'</span></span>'; }); }
+function h(tag, attrs, html){
+  var e = document.createElement(tag);
+  if (attrs) Object.keys(attrs).forEach(function(k){
+    if (k === "class") e.className = attrs[k];
+    else if (k.slice(0,2) === "on") e.addEventListener(k.slice(2), attrs[k]);
+    else e.setAttribute(k, attrs[k]);
+  });
+  if (html != null) e.innerHTML = html;
+  return e;
+}
+function shuffled(a){ a = a.slice(); for (var i=a.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)); var t=a[i]; a[i]=a[j]; a[j]=t; } return a; }
+function mins(ms){ return Math.max(0, Math.round(ms/60000)); }
+function score(from, to){ var s=0; for (var i=from;i<to;i++) if (S.ans[i] && S.ans[i].ok) s++; return s; }
+function go(phase){ S.phase = phase; save(); render(); window.scrollTo(0,0); }
+
+function render(){
+  app.innerHTML = "";
+  if (S.phase === "quiz") quiz();
+  else if (S.phase === "half") half();
+  else if (S.phase === "bonus") bonus();
+  else if (S.phase === "results") results();
+  else start();
+}
+
+/* ---------- start ---------- */
+function start(){
+  var c = h("div", {class:"card"});
+  c.innerHTML =
+    '<span class="eyebrow">Maths Trail · Check-up</span>'+
+    '<h1 class="page-title">Where are you now?</h1>'+
+    '<p class="lead">'+N+' questions from all 14 topics in your practice papers. There are no marks to lose today — the aim is to find out what to practise next.</p>'+
+    '<ul class="points" style="margin:14px 0 20px">'+
+      '<li><span><b>Part 1</b> — '+HALF+' warm-up questions, one from each topic.</span></li>'+
+      '<li><span><b>Part 2</b> — '+(N-HALF)+' harder ones, like the Y10 entry test.</span></li>'+
+      '<li><span>No calculator. Keep paper and a pencil next to you and write your working.</span></li>'+
+      '<li><span>If you really don’t know, press <b>“I don’t know yet”</b>. That helps more than a lucky guess.</span></li>'+
+      '<li><span>At the end: two puzzles to solve together, just for fun.</span></li>'+
+    '</ul>';
+  var row = h("div", {class:"row-btns"});
+  var inProgress = S.order && S.k > 0 && S.k < N;
+  if (inProgress){
+    row.appendChild(h("button", {class:"big-btn", type:"button", onclick:function(){ go("quiz"); }}, "Continue (question "+(S.k+1)+" / "+N+") →"));
+    row.appendChild(h("button", {class:"btn", type:"button", onclick:begin}, "Start again"));
+  } else if (S.end){
+    row.appendChild(h("button", {class:"big-btn", type:"button", onclick:function(){ go("results"); }}, "See last results →"));
+    row.appendChild(h("button", {class:"btn", type:"button", onclick:begin}, "Start a new check-up"));
+  } else {
+    row.appendChild(h("button", {class:"big-btn", type:"button", onclick:begin}, "Start"));
+  }
+  c.appendChild(row);
+  app.appendChild(c);
+  app.appendChild(h("p", {class:"foot"}, "Answers are saved only in this browser, so a reload in the middle of the lesson doesn’t lose anything."));
+}
+function begin(){
+  if (S.order && S.k > 0 && S.k < N && !confirm("Start again from question 1? The answers so far will be cleared.")) return;
+  S = fresh();
+  S.order = Q.map(function(q){ return shuffled(q.choices.map(function(_, i){ return i; })); });
+  S.start = Date.now();
+  go("quiz");
+}
+
+/* ---------- quiz ---------- */
+function quiz(){
+  var k = S.k, q = Q[k], t = T[q.topic], ord = S.order[k];
+  var nav = h("div", {class:"nav-row"});
+  nav.appendChild(h("button", {class:"btn", type:"button", onclick:function(){ go("start"); }}, "← Pause"));
+  nav.appendChild(h("span", {class:"counter", id:"clock"}, ""));
+  app.appendChild(nav);
+  var card = h("div", {class:"qcard"});
+  app.appendChild(card);
+  var head = h("div", {class:"qhead"},
+    '<span><span class="part-tag">Part '+q.part+'</span> &nbsp;<span class="pill" style="margin:0">'+esc(t.short)+'</span></span>'+
+    '<span class="counter">Question '+(k+1)+' / '+N+'</span>');
+  card.appendChild(head);
+  var pct = 92 * k / N;
+  card.appendChild(h("div", {class:"bar", style:"margin-bottom:18px"}, '<span style="width:'+(100*k/N)+'%; background:var(--acc)"></span>'));
+  card.appendChild(h("p", {class:"qtext"}, fx(q.q)));
+  var box = h("div", {class:"choices"});
+  var skip = h("button", {class:"skip", type:"button"}, "I don’t know yet");
+  var fb = h("div", {class:"feedback", hidden:""});
+  var next = h("button", {class:"big-btn", type:"button", hidden:""}, k === N-1 ? "Finish →" : (k === HALF-1 ? "End of Part 1 →" : "Next →"));
+  var done = !!S.ans[k];
+  function lock(chosen){
+    box.querySelectorAll(".choice").forEach(function(b, bi){
+      b.disabled = true;
+      var ci = ord[bi];
+      if (ci === 0) b.classList.add("correct"); else if (ci === chosen) b.classList.add("wrong");
+    });
+    skip.disabled = true;
+    var ok = chosen === 0, skipped = chosen === -1;
+    fb.className = "feedback " + (ok ? "good" : "bad");
+    fb.innerHTML = '<p><b>'+(ok ? "Yes!" : (skipped ? "OK — here’s how it works." : "Not quite."))+'</b> '+fx(q.note)+'</p>';
+    fb.hidden = false; next.hidden = false;
+  }
+  ord.forEach(function(ci, bi){
+    var b = h("button", {class:"choice", type:"button"}, fx(q.choices[ci]));
+    b.addEventListener("click", function(){
+      if (S.ans[k]) return;
+      S.ans[k] = { c:ci, ok: ci === 0 }; save(); lock(ci); next.focus();
+    });
+    box.appendChild(b);
+  });
+  skip.addEventListener("click", function(){ if (S.ans[k]) return; S.ans[k] = { c:-1, ok:false }; save(); lock(-1); next.focus(); });
+  card.appendChild(box); card.appendChild(skip); card.appendChild(fb);
+  var nr = h("div", {class:"next-row"}); nr.appendChild(next); card.appendChild(nr);
+  next.addEventListener("click", function(){
+    S.k++;
+    if (S.k === HALF) go("half");
+    else if (S.k >= N){ S.end = Date.now(); go("bonus"); }
+    else go("quiz");
+  });
+  if (done) lock(S.ans[k].c);
+  tick();
+}
+var timer = null;
+function tick(){
+  clearInterval(timer);
+  function upd(){ var c = document.getElementById("clock"); if (!c){ clearInterval(timer); return; } c.textContent = "⏱ " + mins(Date.now() - S.start) + " min"; }
+  upd(); timer = setInterval(upd, 20000);
+}
+
+/* ---------- halfway ---------- */
+function half(){
+  var c = h("div", {class:"card"});
+  c.innerHTML = '<span class="eyebrow">Part 1 done</span>'+
+    '<div class="result-big">'+score(0, HALF)+' / '+HALF+'</div>'+
+    '<p class="lead" style="margin-top:8px">Stand up, stretch, drink some water. Part 2 is harder — more like the real Y10 entry test, where some questions take two or three steps. Write your working!</p>';
+  c.appendChild(h("div", {class:"next-row"}, "")).appendChild(h("button", {class:"big-btn", type:"button", onclick:function(){ go("quiz"); }}, "Start Part 2"));
+  app.appendChild(c);
+}
+
+/* ---------- bonus ---------- */
+function bonus(){
+  app.appendChild(h("span", {class:"eyebrow"}, "Bonus round · together"));
+  app.appendChild(h("h1", {class:"page-title"}, "Two puzzles, just for fun"));
+  app.appendChild(h("p", {class:"lead", style:"margin-bottom:14px"}, "These don’t count. Talk it through out loud before opening the answer."));
+  var st = h("div", {class:"stack"});
+  st.appendChild(riddle("Digit chains",
+    '<p>Start with a two-digit number. The next number is the product of its digits. Stop when you reach one digit.</p>'+
+    '<div class="chain">39 → 27 → 14 → 4</div>'+
+    '<p>Find <b>all</b> two-digit numbers whose chain ends in 4. (Hint: work backwards — which numbers have digits that multiply to 4? To 14?)</p>',
+    '9 numbers: <b>14, 22, 27, 39, 41, 72, 89, 93, 98</b>.<br>Digits multiplying to 4: 14, 22, 41. To 14: 27, 72. To 27: 39, 93. To 72: 89, 98. Nothing has digit product 22, 41, 39, 93, 89 or 98 — so the search stops. A similar question (ending in 6) is in the Y10 test!'));
+  st.appendChild(riddle("Handshakes",
+    '<p>Ten people meet. Everyone shakes hands with everyone else exactly once. How many handshakes are there? What about with <i>n</i> people?</p>',
+    '<b>45</b>. Each person shakes 9 hands → 10 × 9 = 90, but that counts every handshake twice → 90 ÷ 2 = 45. For <i>n</i> people: n(n − 1)/2. (It’s the same as 1 + 2 + … + 9.)'));
+  app.appendChild(st);
+  app.appendChild(h("div", {class:"next-row", style:"margin-top:18px"}, "")).appendChild(h("button", {class:"big-btn", type:"button", onclick:function(){ go("results"); }}, "See my results →"));
+}
+function riddle(title, body, answer){
+  var r = h("div", {class:"riddle"}, "<h3>"+title+"</h3>"+body);
+  var b = h("button", {class:"btn", type:"button"}, "Show answer");
+  var a = h("div", {class:"reveal", hidden:""}, answer);
+  b.addEventListener("click", function(){ a.hidden = !a.hidden; b.textContent = a.hidden ? "Show answer" : "Hide answer"; });
+  r.appendChild(b); r.appendChild(a);
+  return r;
+}
+
+/* ---------- results ---------- */
+function topicRows(){
+  return D.topics.map(function(t){
+    var marks = [1,2].map(function(p){
+      var i = -1; Q.forEach(function(q, qi){ if (q.topic === t.id && q.part === p) i = qi; });
+      var a = S.ans[i]; return !a ? "" : (a.ok ? '<span class="mk ok">✓</span>' : (a.c === -1 ? '<span class="mk q">?</span>' : '<span class="mk no">✗</span>'));
+    });
+    var n = marks.filter(function(m){ return m.indexOf("mk ok") > -1; }).length;
+    return { t:t, marks:marks, n:n, status: n === 2 ? ["s","Strong"] : (n === 1 ? ["p","Partly"] : ["r","Revise"]) };
+  });
+}
+function results(){
+  var total = score(0, N), rows = topicRows();
+  var c = h("div", {class:"card"});
+  c.innerHTML = '<span class="eyebrow">Check-up finished</span>'+
+    '<div class="result-big">'+total+' / '+N+'</div>'+
+    '<div class="mini"><div>Part 1 <b>'+score(0,HALF)+' / '+HALF+'</b></div><div>Part 2 <b>'+score(HALF,N)+' / '+(N-HALF)+'</b></div>'+
+    (S.start && S.end ? '<div>Time <b>'+mins(S.end - S.start)+' min</b></div>' : '')+'</div>'+
+    '<p class="lead" style="margin-top:14px">Topics marked <b>Revise</b> come first in the next lessons. <b>Partly</b> means the basics are there, the harder step needs practice.</p>';
+  var tbl = '<table class="ttable"><thead><tr><th>Topic</th><th style="text-align:center">P1</th><th style="text-align:center">P2</th><th></th></tr></thead><tbody>';
+  rows.forEach(function(r){
+    tbl += '<tr><td>'+r.t.id+' '+esc(r.t.short)+'</td><td class="c">'+r.marks[0]+'</td><td class="c">'+r.marks[1]+'</td><td><span class="status '+r.status[0]+'">'+r.status[1]+'</span></td></tr>';
+  });
+  tbl += '</tbody></table><p class="tiny" style="margin-top:8px">✓ correct · ✗ wrong · ? “I don’t know yet”</p>';
+  c.appendChild(h("div", null, tbl));
+
+  var tog = h("button", {class:"toggle", type:"button"}, "Notatki dla prowadzącego (rozwiń)");
+  var panel = h("div", {class:"teacher", hidden:""});
+  var items = [];
+  Q.forEach(function(q, i){
+    var a = S.ans[i]; if (!a || a.ok) return;
+    var what = a.c === -1 ? "nie wiem" : "„" + esc(q.choices[a.c]) + "”";
+    items.push('<li><b>P'+q.part+' · '+esc(T[q.topic].short)+'</b> — '+fx(q.q)+'<br>→ '+fx(what)+(a.c > 0 && q.why[a.c] ? ' · <span class="why">'+esc(q.why[a.c])+'</span>' : '')+'</li>');
+  });
+  panel.innerHTML = '<b>Błędy i „nie wiem” ('+items.length+')</b>'+(items.length ? '<ol>'+items.join("")+'</ol>' : '<p>Brak — wszystko poprawnie.</p>');
+  var copy = h("button", {class:"btn", type:"button", style:"margin-top:12px"}, "Kopiuj podsumowanie");
+  copy.addEventListener("click", function(){
+    var txt = summaryText(rows, total);
+    var done = function(){ copy.textContent = "Skopiowano"; setTimeout(function(){ copy.textContent = "Kopiuj podsumowanie"; }, 1800); };
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(done, function(){ prompt("Skopiuj:", txt); });
+    else prompt("Skopiuj:", txt);
+  });
+  panel.appendChild(copy);
+  tog.addEventListener("click", function(){ panel.hidden = !panel.hidden; });
+  c.appendChild(tog); c.appendChild(panel);
+
+  var row = h("div", {class:"next-row", style:"justify-content:space-between; flex-wrap:wrap; gap:10px"});
+  row.appendChild(h("button", {class:"btn", type:"button", onclick:function(){ go("bonus"); }}, "← Puzzles"));
+  row.appendChild(h("button", {class:"btn", type:"button", onclick:function(){ go("start"); }}, "Start screen"));
+  c.appendChild(row);
+  app.appendChild(c);
+}
+function summaryText(rows, total){
+  var d = new Date(S.end || Date.now()).toISOString().slice(0,10);
+  var by = {s:[], p:[], r:[]};
+  rows.forEach(function(r){ by[r.status[0]].push(r.t.id + " " + r.t.short); });
+  var lines = ["Diagnoza " + d + ": " + total + "/" + N + " (P1 " + score(0,HALF) + "/" + HALF + ", P2 " + score(HALF,N) + "/" + (N-HALF) + (S.start && S.end ? ", " + mins(S.end-S.start) + " min" : "") + ")",
+    "Mocne: " + (by.s.join(", ") || "—"),
+    "Częściowo: " + (by.p.join(", ") || "—"),
+    "Do powtórki: " + (by.r.join(", ") || "—"),
+    "Błędy:"];
+  Q.forEach(function(q, i){
+    var a = S.ans[i]; if (!a || a.ok) return;
+    lines.push("- P" + q.part + " " + T[q.topic].short + ": " + (a.c === -1 ? "nie wiem" : "„" + q.choices[a.c] + "”" + (q.why[a.c] ? " (" + q.why[a.c] + ")" : "")));
+  });
+  return lines.join("\n");
+}
+
+render();
+})();
+</script>
+</body>
+</html>
